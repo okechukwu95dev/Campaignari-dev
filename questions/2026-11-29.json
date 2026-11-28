@@ -1,0 +1,14 @@
+{
+  "id": "Q20261129",
+  "title": "The tournament shortcut",
+  "prompt": "You are one win away from a tournament trophy. Strategy A gives you a 60% chance of winning in regulation. If you fail, you are eliminated. Strategy B gives you a 40% chance of winning in regulation; if you fail to win in regulation, you get a penalty shootout with a 50% chance of winning. Which strategy maximizes your chance of lifting the trophy?",
+  "options": [
+    "Strategy A, because its regulation win rate is higher.",
+    "Strategy B, because it gives a 70% total chance.",
+    "Both, because the extra shootout balances the weaker regulation performance.",
+    "Strategy B, because its chances add up to 90%."
+  ],
+  "correct": 1,
+  "concept": "Conditional probability and branching",
+  "explanation": "B wins in regulation with probability 0.40, or fails in regulation and wins the shootout with probability 0.60 × 0.50 = 0.30. Total = 0.70, compared with A's 0.60. You only reach the second branch if the first fails."
+}

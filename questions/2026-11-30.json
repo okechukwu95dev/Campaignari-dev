@@ -1,0 +1,14 @@
+{
+  "id": "Q20261130",
+  "title": "The cursed treasure",
+  "prompt": "An adventurer starts with 100 gold coins. A magical chest increases their current fortune by 50% on one opening and decreases it by 40% on the other. They open it twice, experiencing exactly one increase and one decrease, in an unknown order. How much gold remains?",
+  "options": [
+    "110 coins",
+    "100 coins",
+    "90 coins",
+    "Either 90 or 110 coins, depending on the order"
+  ],
+  "correct": 2,
+  "concept": "Multiplicative returns",
+  "explanation": "100 × 1.5 × 0.6 = 90. Multiplication commutes, so order does not matter. Percentage changes apply to the current fortune, not the original amount."
+}

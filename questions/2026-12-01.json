@@ -1,0 +1,14 @@
+{
+  "id": "Q20261201",
+  "title": "The robot repair shop",
+  "prompt": "A robot repair shop can buy two replacement batteries. Each has a 20% chance of failing tomorrow. The shop only needs one working battery. Supplier X sells two batteries whose failures are independent. Supplier Y sells two batteries that always fail together or work together. Both suppliers charge the same price. What is the chance the shop has at least one working battery with each supplier?",
+  "options": [
+    "X: 80%; Y: 80%",
+    "X: 96%; Y: 80%",
+    "X: 64%; Y: 80%",
+    "X: 96%; Y: 96%"
+  ],
+  "correct": 1,
+  "concept": "Dependence and diversification",
+  "explanation": "For X, both fail with probability 0.2 × 0.2 = 0.04, so at least one works with probability 0.96. For Y, both fail together with probability 0.20, so at least one works with probability 0.80. Identical individual risks can produce different combined risks."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "Q20261202",
+  "title": "The midnight auction",
+  "prompt": "At a mystery auction, a sealed box contains either a gem worth $200 or a replica worth $20, with equal probability. An expert can inspect it perfectly for $15 before you decide whether to buy it for $100. You can walk away after inspection. What is your expected net profit if you inspect and then buy only when profitable?",
+  "options": [
+    "$35",
+    "$10",
+    "$50",
+    "$85"
+  ],
+  "correct": 0,
+  "concept": "Value of information and conditional decisions",
+  "explanation": "With probability 0.5, buy the gem and earn $100 before inspection costs. Otherwise walk away and earn $0 before inspection costs. Expected net profit is 0.5 × $100 + 0.5 × $0 − $15 = $35. The inspection fee is paid regardless of the result."
+}

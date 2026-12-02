@@ -1,0 +1,14 @@
+{
+  "id": "Q20261203",
+  "title": "The counterfeit detector",
+  "prompt": "A marketplace receives 1,000 watches. Exactly 100 are counterfeit. A scanner flags 90% of counterfeit watches and 10% of genuine watches. You randomly select one of the flagged watches. What is the probability it is counterfeit?",
+  "options": [
+    "90%",
+    "10%",
+    "81%",
+    "50%"
+  ],
+  "correct": 3,
+  "concept": "Bayes' theorem and base rates",
+  "explanation": "The scanner flags 90 counterfeit watches and 90 genuine watches (10% of 900). Of the 180 flagged watches, 90 are counterfeit, so the probability is 90/180 = 50%. Sensitivity is not the probability of being counterfeit given a positive result."
+}

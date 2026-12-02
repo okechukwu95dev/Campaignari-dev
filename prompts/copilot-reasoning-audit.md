@@ -1,0 +1,9 @@
+# VS Code / Copilot — Source Audit and Blind Review (v3 companion)
+
+Use accessible historical interactions and existing suitable tools to assess my demonstrated technical reasoning. Coordinate sampling with the master audit's shared 40-session/60-episode initial budget. Use deterministic parsing for indexing. Separate direct human-authored messages, mixed/edited prompts, agent-generated relays and unknown authorship. Preserve provenance; do not credit Claude-generated reasoning to me because it appears under my account.
+
+Analyze frontend/browser, OS/networking, backend, databases/events, AI agents/orchestration, debugging, implementation, testing, verification, resource tradeoffs, creative synthesis, prediction, retention and follow-through. Include failed and abandoned ideas. For each episode distinguish original hypothesis, assistance, verification, actual outcome and transfer. Score U/0–4 with confidence L/M/H and distinct episode counts per the master rubric; U = unobserved. Assess assisted collaboration separately from independent knowledge.
+
+If acting as reviewer, assess suitable evidence independently before seeing Claude's conclusions. Then challenge disagreements, trace claims to evidence and report uncertainty; model consensus is not proof. Flag duplicate episodes and agent-to-agent relays.
+
+Save a SOURCE AUDIT v3 / COPILOT local report with source coverage, authorship counts, episode references, provisional scores, supporting and contradictory evidence, gaps and limitations. Return a concise handoff suitable for its receiving environment. Keep underlying records in their existing appropriate environment and do not publish results. If tools/history are unavailable, report that and continue. Claude Code makes the final synthesis. Execute rather than merely reviewing.

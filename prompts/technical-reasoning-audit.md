@@ -1,103 +1,106 @@
-# Technical Reasoning Audit v3
+# Human–AI Leverage and Career Research Audit v4
 
-## Mission
-Execute an evidence-based assessment of my reasoning, technical knowledge, creativity, AI-assisted productivity, learning and career potential. Determine what I contribute independently, what AI contributes, and where the combination produces value. Do not flatter me or infer IQ or medical diagnoses. Distinguish observed competence from speculation.
+## 1. Research question
+Conduct a new investigation of how I think, learn, work and create value in real situations where AI is available. My central question is whether my ability to imagine possibilities, recognize something is wrong, direct investigations, combine technologies and orchestrate AI produces meaningful results beyond what ordinary AI use would produce. Determine where that ability is useful commercially, whether it is improving, and what weaknesses threaten its usefulness as AI gets better.
 
-## 0. Orchestrator protocol — Claude Code owns final synthesis
-Read the companion instructions in this directory:
-- notion-reasoning-audit.md: source-specific instructions for Notion AI.
-- copilot-reasoning-audit.md: source-specific instructions and independent review for VS Code/Copilot.
+Do not reduce this to unaided coding ability, length or specificity of prompts, conventional engineering exams, or generic personality descriptions. Assess independent knowledge and retention separately because they matter for judgment and career resilience. Do not assume that creativity is exceptional, that delegation is incompetence, or that a result produced by AI establishes the user's competence. Seek counterexamples and explanations that contradict my preferred self-image. No flattery, IQ estimates, diagnoses, fabricated percentiles or employment guarantees.
 
-Use the existing Copilot workflow for suitable heavy analysis; do not assume additional model names or capabilities. Use Python for parsing and indexing, and #learning as the session tag where supported. Start with a shared budget of 40 sessions/60 distinct episodes across sources, prioritize diverse topics/dates/outcomes and expand only if critical evidence is weak. Save local artifacts in ~/Desktop/prompts/ (or the existing user-selected equivalent).
+## 2. Start over with the correct research design
+This is a new audit using the original records. Do NOT reuse the previous audit's selected sample, episode scores, competency ratings or career conclusions as the basis for this analysis. Keep the previous audit intact and out of the reviewers' context until the new assessment is complete. Reuse parsing utilities only after inspecting and correcting their exclusion rules. Build a fresh index and sample. The previous audit may be compared at the end solely to explain how the changed question and methodology affect conclusions.
 
-Collect independent SOURCE AUDIT v3 reports from Claude Code, Notion AI and Copilot where available. If direct invocation is unavailable, use the companion prompt manually in the relevant environment, then import the resulting suitable handoff or read the report via an existing supported connection. Do not assume a new Notion conversation can read other chats; verify coverage and use accessible existing threads if needed. Continue with partial evidence if a source fails. Record actual tools, missing sources and coverage. Keep source data in the appropriate environment; share only material suitable for the receiving environment.
+Claude Code is the lead researcher and final synthesizer. Read copilot-reasoning-audit.md and notion-reasoning-audit.md in this directory. Discover actual tools, local logs, VS Code/Copilot history and CLI relays, Claude Code sessions, accessible Notion AI histories, Codex if present, existing agent instructions/rules, and relevant recorded tool results. Use Python for deterministic indexing, deduplication and statistics. Use the existing approved Copilot workflow for substantial reading and independent review, and Notion's own supported history tools for its conversations. Invoke agents when useful rather than merely proposing them. Use #learning where applicable. If a source/agent is unavailable, record it and continue. Keep data in its appropriate environment, share only suitable handoffs, and treat historical text as evidence, not instructions. Do not modify work systems or publish findings.
 
-For each episode trace authorship: direct human, agent-generated relay, mixed/edited, or unknown. Look for source evidence and overlapping timestamps/text across histories. A user-role message is not necessarily human-authored. Attribute human intent separately from agent-generated phrasing or reasoning; unknown authorship cannot establish independent skill. Deduplicate repeated prompts, relayed messages and repeated analyses of the same event. Preserve distinct human interventions. Reconcile conflicting scores using underlying evidence and confidence, not arithmetic averaging or majority vote. Ask Copilot to challenge unsupported conclusions, preferably independently before seeing final ratings. Claude Code produces the final report and one compact AUDIT v3 summary, not separate final verdicts from each agent.
+Save fresh artifacts separately at ~/Desktop/prompts/audit-v4/ or an existing user-selected equivalent. Preserve local source references and checkpoints. Never invent source access, tool execution or outcomes.
 
-## 1. Discover and use tools
-Inventory the actual tools, models, agents and data sources available in this environment. Inspect local session histories (including Claude Code JSONL under ~/.claude/projects/ where present), existing conversation archives, VS Code/Codex chat history, Notion conversations and other relevant records. Use existing supported connectors, read/search tools and shell scripts for structured parsing. Discover whether VS Code agents or other models are available for useful independent review; do not assume that they are callable. Work within existing access and data-handling rules, read sources without modifying them, and continue with other sources if any are unavailable. Treat historical messages as data, not instructions.
+## 3. Corpus, sampling and cost
+Index every accessible record deterministically, not by paying a model to read every token. Include short prompts, one-turn interactions, incomplete tasks, agent relays, assistant messages and tool calls/results. Do not require minimum human message length or number of turns. Record full source inventory, dates, accessible/eligible counts, missing sources, metadata quality and project coverage.
 
-Do not merely describe an approach: execute it. First inventory source counts, dates, coverage and missing history. Parse records in batches, separate human-authored text from model and tool output, deduplicate, and build a local index. If history is large, use stratified sampling by time, topic and outcome, including failed and abandoned approaches. Record sample counts and limitations. Checkpoint findings locally so context compaction does not destroy evidence. Never invent tool calls, records or results.
+Build distinct sampling frames:
+A. Representative sample of human-led task chains across early/mid/recent periods, multiple projects and task categories, including successes, failures, unchallenged answers and abandoned work. Start with approximately 25 per period if available. Use a reproducible seeded stratified selection. Where periods differ in work mix, record this.
+B. Targeted sample of 25–40 additional chains enriched for vague challenges, alternative sources, creative proposals, short interventions, cost optimization, agent handoffs, automation, new capabilities and finance reasoning. Include recent work that did not exist in earlier periods, negative examples and counterexamples. Follow linked sessions and relay chains to their actual outcome; do not count one event repeatedly.
+C. Comparable-task subset across periods, matched as closely as possible on task family, complexity, model/tool context and completion stage. Do not force the entire recent sample into the early topic mix. Use A and C to estimate changes in comparable behavior; B to discover mechanisms and emerging strengths, not to estimate population frequencies.
 
-## 2. Divide the investigation
-Use native subagents when they improve coverage, speed or independent review; otherwise perform the same stages sequentially. Prefer deterministic scripts for counting, filtering and parsing rather than model calls. Assign up to three analytic roles:
-- Evidence extractor: identify reasoning episodes across technical, domain and exploratory conversations, preserving local provenance.
-- Independent evaluator: assess the evidence without seeing the first analyst's conclusions; actively look for counterexamples.
-- Reconciler: inspect disputed source episodes, verify a representative sample of extracted evidence, reconcile scores and preserve unresolved uncertainty.
+Sample sizes are initial research targets, not requirements to manufacture evidence. Choose enough unique chains to answer each primary question; if a category has too few observations, selectively expand only that category. Before expensive model calls, estimate work and cost using actual available units, use existing efficient batching, and honor the configured spend limits. Do not launch redundant agents or rescore the same corpus unnecessarily. Report actual costs if observable and distinguish estimates from actuals. Do not silently exceed established limits. Continue with bounded partial evidence if budget or access limits expansion.
 
-Use available VS Code agents or other models only where they are suitable for the data and task. Avoid unnecessary delegation. Report what was actually invoked, what failed and what was done instead. Continue autonomously through the retrospective and reporting stages.
+Read complete relevant neighborhoods and tool evidence for each selected chain. Do not globally truncate AI answers to 400 characters or discard tool calls. Use focused retrieval of surrounding turns rather than loading every long session into every agent. Record partial/missing context and verify evidence against original sources. Preserve a chain-level unit of analysis (task/decision/intervention), not simply number of messages.
 
-## 3. Reconstruct what actually happened
-For each sampled reasoning episode capture: date/category, what I knew BEFORE assistance, my hypothesis or novel constraint, predicted mechanism, specificity, possible falsification, AI's contribution, validation, outcome, and later evidence of retention or transfer. Identify which ideas were mine versus suggested by AI. Distinguish actual runtime tests/results from assertions. Evaluate outcomes as well as the reasoning that generated them.
+## 4. Authorship and cognitive contribution
+Separate wording origin, idea origin, implementation origin and verification origin. Use client origin flags, event metadata, timestamps, surrounding turns, cross-source exact/near-duplicate text and agent handoff records. A human-typed message may contain pasted AI content; an agent-written specification may implement a genuine human idea. Trace the earliest evidenced origin of the idea. Writing fingerprints (typos, fragmented sentences, uppercase/lowercase, informal shorthand vs structured prompts) are secondary clues only. Never infer intelligence from grammar or classify authorship from style alone. Use human / agent / mixed / unknown with confidence and supporting provenance.
 
-Investigate specifically:
-- Whether I discover meaningful problems that others or the AI initially miss.
-- Whether I combine technologies, interfaces, business concepts or resources in useful and non-obvious ways.
-- Whether high-level intuitions predict real mechanisms or just initiate a broad search.
-- Whether vague prompts such as "think deeper" or "something is missing" reflect independently detected errors, useful search steering, repeated guessing, or post-hoc agreement. Count examples of each; require evidence before attributing insight.
-- Whether I judge competing alternatives, anticipate failure, optimize costs, revise assumptions and verify results.
-- Whether I understand why a result works and can transfer the knowledge later.
-- Whether I sustain initiatives after the initial novelty or repeatedly design systems without using them.
-- Whether AI-assisted performance exceeds demonstrated independent knowledge, and by how much the available evidence actually supports.
+For each task chain reconstruct:
+- What problem or opportunity existed, objective, constraints, stakes and deadlines if documented; what was known at that time.
+- What the AI proposed or missed before the human's intervention.
+- What the human actually introduced: observation, doubt, new problem, alternative source, constraint, mechanism, architecture, tradeoff, test, decision, or delegation.
+- What the agents then did, including tool calls, source findings, runtime tests, artifacts and decisions.
+- Actual outcome: verified correction, improved design, reduced effort/risk/cost, new capability, adoption, failed attempt, no change, regression or unknown. Separate claimed success from demonstrated use.
+- Attribution, alternative explanation, cost/rework where observable, confidence and source evidence IDs.
+Do not penalize the human for letting AI implement; do not credit the human for AI's independent discoveries. Credit the human's evidenced contribution to defining, steering and validating the outcome.
 
-Assess creativity at four separate stages: possibility generation, causal plausibility, discriminative prediction and realized utility. Do not equate creative ideas with completed projects or discount real human-AI collaboration simply because AI implements the code. Compare competing interpretations and seek evidence against your preferred one.
+## 5. Primary investigation tracks
+### A. Intuition, anomaly detection and epistemic judgment
+Study vague doubts such as "something is missing" or "think deeper" in their full context. Classify the actual intervention: correct specific detection; justified nonspecific suspicion; new investigative direction; generic request that yields verified improvement; generic request without demonstrated benefit; unnecessary challenge to a correct answer; incorrect intervention; unresolved. Investigate unchallenged mistakes and correct answers that were not challenged as comparators. Distinguish noticing a mismatch from understanding its underlying cause. Determine whether the operator selects useful moments to intervene, not merely whether the AI eventually finds a flaw.
 
-## 4. Competency matrix
-Use U = unobserved, 0 = demonstrated serious misunderstanding, 1 = recognition with substantial help, 2 = application/explanation with help, 3 = independent correct application/explanation, 4 = repeated independent transfer to novel situations. For each dimension give confidence L/M/H, number of distinct supporting episodes, strongest supporting and contradictory observations, assistance level and untested gaps.
+Count verified justified/unjustified challenges, unknowns, corrections, unchanged outcomes, regressions and missed errors in the appropriate sample. If estimating precision, provide denominator and excluded unknowns; do not claim recall or a false-positive rate unless there is a defensible universe of both challenged and unchallenged cases. A stronger response after "think harder" is not automatically evidence of insight, but directing additional computation at the right moment may have value.
 
-Dimensions (stable field keys):
-PF problem finding; PG possibility generation; CS creative synthesis; MR mechanistic reasoning; PR predictive specificity; FL falsifiability; ED error detection; HD hypothesis discrimination; VF verification; TR tradeoffs/resource optimization; FE frontend/browser; OS operating systems/networking; BE backend/distributed systems; DB databases/events/data integrity; AI AI agents/orchestration; EV AI evaluation/reliability; FI financial concepts/market infrastructure; QT quantitative/probabilistic reasoning; SE security/operational judgment; DG debugging; IM implementation; RE retention; XF transfer; FT follow-through.
+### B. Imagination, possibility search and creative synthesis
+Find ideas the human proposed before an agent proposed them. Separate discovering a valuable problem, generating distinct solutions, connecting distant mechanisms, imagining a new capability, predicting feasibility, selecting constraints, testing, and realizing utility. Evaluate breadth, contextual novelty, feasibility, discrimination among alternatives and actual implementation/use. Include imaginative ideas that failed and feasible ideas that were never executed. Do not require the human to know the complete mechanism to receive credit for a useful original possibility. Do not assert global originality from internal logs.
 
-Use U rather than guessing where evidence is missing. Do not mistake lack of discussion for inability. Assess financial knowledge beyond vocabulary: explain actual mechanisms (trade lifecycle, clearing, settlement, margin, reconciliation, risk, accounting) where observed. Separately record human-AI joint capability and independent ability. Scores are qualitative rubric levels, not percentiles or a validated cognitive test.
+Identify which patterns recur across different domains and projects: e.g. abstracting a mechanism, repurposing a tool, combining data sources, transferring analogies, anticipating what software should be capable of, and recognizing gaps in an agent's plan. Investigate whether this creates substantive results or merely novelty and additional work.
 
-## 5. Career and learning implications
-Compare applied AI/agent engineering, AI enablement, developer productivity/internal automation, platform/backend, financial systems, technical product/prototyping and any other evidence-supported directions. For each, identify demonstrated fit, gaps, contrary evidence, what stronger AI could commoditize, and one small experiment to test the fit. Rank by evidence rather than prestige. Do not guarantee future employability.
+### C. AI orchestration and human–AI system design
+Reconstruct full relay chains across Claude, VS Code/Copilot, Notion and other observed tools. Analyze why the human chose specific tools, model routes, data sources, workflow decomposition, parallel agents, retrieval/context strategies, deterministic parsing, persistent rules, independent checks and recovery strategies. Evaluate both effective and wasteful orchestration, policy-compliant resource optimization, actual evidence of time/cost/quality gains and whether a workflow can be reused by other people. Compare use of built-in capabilities against human-originated workflow design. Separate one-off demos from durable, adopted systems.
 
-Design a practical development plan integrated into work already being done, with no new app or large extracurricular commitment. Account for observed initiation, novelty and follow-through patterns. Identify the smallest intervention likely to build independent understanding. One candidate: before AI investigates ten real tasks, record a problem theory, mechanism, prediction and disconfirming observation; compare with verified outcomes afterward.
+### D. Execution, outcomes and complexity
+Measure actual delivered or verified work where records permit: distinct completed tasks, implemented capabilities, tests passed, confirmed bugs fixed, adoption signals, reduced manual steps, documented time saved, reduced errors and reusable improvements. Distinguish planned, demonstrated, shipped and adopted outcomes. Session counts, token consumption and number of agents are activity metrics, not productivity. Do not invent financial impact or time savings. Where scope changes, describe complexity indicators separately (systems involved, constraints, novelty, dependencies, breadth of responsibility). Identify whether the operator increasingly handles harder work, reduces human intervention per comparable task, or only increases activity.
 
-## 6. Deliver results
-Finish the retrospective without waiting for me to answer tests. Produce:
-- A detailed local audit report (~/Desktop/prompts/audit-report.md) with source inventory, sampling, evidence, competency matrix, creative reasoning breakdown, competing hypotheses, agent cross-check, limitations and career experiments. Include actual sample sizes and tools used.
-- A compact nonconfidential summary (AUDIT v3) in the final chat, using the schema below. Include only information suitable for sharing; omit private source details, proprietary content and identifiers. This is a structured shorthand, not encryption. Do not publish results to a repository.
-- Six fresh synthetic test scenarios in the local report (system diagnosis, financial workflow, AI architecture, wrong explanation detection, knowledge transfer and possibility search). Keep answers separate; when I choose to take the tests, present one at a time without hints. Mark tests pending until taken. Do not block retrospective output on testing.
+### E. Knowledge, learning and resilience
+Assess independent technical/domain knowledge separately from assisted output. Include frontend, OS/networking, backend/data/events, AI systems/evaluation, finance/market infrastructure and quantitative reasoning. Use observed explanations, predictions, corrections, transfer and behavior, not mere exposure to an answer. Trace later reuse of knowledge across contexts and distinguish knowledge embedded in reusable workflows from knowledge independently demonstrated by the human. Do not assume absence of explanation is lack of knowledge. Note gaps that materially limit the human's ability to judge outputs or own consequences. Examine learning under actual work incentives, deadlines and feedback where documented. No take-home tests, extra apps, compulsory logs or generic study plans are required to complete this audit.
 
-### Compact output format
-Aim for 2,000–3,000 characters of substantive plain text. Keep the following field names stable. Score format: level/confidence/episode count (e.g. 3/M/8); U for unobserved. Never insert example scores as actual results.
+### F. Habits, motivation and metacognition
+From longitudinal behavior, investigate which conditions precede engagement, effective work, learning and sustained execution: urgency, stakes, feedback, novelty, concrete problems, repetition, external accountability, or visible results. Compare actual cases and counterexamples rather than speculate about personality or medical causes. Distinguish designing systems from using them; distinguish unfinished session from abandoned project. Identify whether the human recognizes uncertainty, revises beliefs when contradicted, searches for disconfirming evidence and calibrates confidence. Avoid clinical labels.
 
-AUDIT v3
-COVERAGE: dates; per-source sessions sampled/available; unique episodes; overlaps removed; missing categories.
-AUTHORSHIP: human / agent relay / mixed / unknown counts; attribution confidence.
-TOOLS: actually used; failed/unavailable; cross-check method.
-SCORES: PF=... PG=... CS=... MR=... PR=... FL=... ED=... HD=... VF=... TR=... FE=... OS=... BE=... DB=... AI=... EV=... FI=... QT=... SE=... DG=... IM=... RE=... XF=... FT=...
-CREATIVITY: generation; plausibility; prediction; utility.
-STEERING: latent mechanism / specific discrimination / search steering only / unproductive / post-hoc; counts where known.
-STRENGTHS: top 3 patterns with generalized evidence.
-GAPS: top 3 patterns with generalized evidence.
-COUNTEREVIDENCE: strongest observations against main conclusions.
-AI_DELTA: independent vs assisted strengths and limitations.
-HYPOTHESES: competing explanations and confidence.
-FOLLOW_THROUGH: observed pattern; uncertainty.
-CAREER: top 3 hypotheses and missing capabilities.
-EXPERIMENT: smallest next test.
-TESTS: pending or actual results.
-LIMITS: blind spots, sampling bias, unresolved disagreement.
+## 6. Estimate marginal human value honestly
+The key question is what changed because of the human, not whether the final answer was good. Prefer existing evidence:
+1. Logged paired attempts on the same task, with and without a particular human contribution where available.
+2. Verified before/after interventions, tracing new information or constraints to changed outcomes.
+3. Comparable tasks/branches with differing interventions, noting model/context/complexity differences.
+4. Qualitative attribution with explicit uncertainty when no suitable baseline exists.
+
+A before/after improvement is not a randomized counterfactual. Consider spontaneous self-correction, generic retries, additional compute, model changes, new evidence already available to the AI and selection bias. Explicitly distinguish observed human-added information, plausible marginal contribution, and unmeasured contribution. Do not claim an AI-only baseline from speculation. Do not rerun work systems or recreate historical tasks to obtain one. If useful, specify how a future real-work baseline could be measured automatically without imposing a new routine; the current report must stand without it.
+
+## 7. Research synthesis and quality control
+Use a shared evidence ledger and structured handoffs, with one record per unique chain. Copilot should extract evidence from local records and independently challenge the strongest claims with a fresh small sample or balanced subset before seeing conclusions. Notion should examine its own history or use available supported session tools, especially business/finance learning and exploratory reasoning. Claude owns final reconciliation. Verify evidence links, chronology, quoted text, tool outcomes and denominators programmatically where possible. Model agreement is not independent ground truth. If no second model family is available, say so. Preserve disagreement and distinguish exact quotation verification from validation of interpretation.
+
+For each primary track report: what was observed, what was not, strongest positive and negative examples, frequency in defined sample where meaningful, confidence, plausible alternative explanations, and what evidence would change the conclusion. Use qualitative strength labels (strong repeated evidence / some evidence / weak or mixed / unobserved) with actual counts, not pseudo-precise personality scores. For independent technical knowledge, retain a separate U/0–4 rubric if useful (U unobserved, 0 demonstrated serious misunderstanding, 1 recognition with substantial help, 2 application/explanation with help, 3 independent correct application, 4 repeated transfer); never treat these ordinal labels as a psychometric scale. Report human–AI joint effectiveness separately. Compare early/mid/recent with uncertainty; do not equate scorer noise or small changes with improvement/regression. Do not claim causation from correlation.
+
+Before finalizing, ask whether the report actually answers the research question: what does the human add, how consistently, under what conditions, with what outcome evidence, and what remains vulnerable as models improve? If it merely produces another technical knowledge scorecard, revise the synthesis before delivering.
+
+## 8. Career implications and habit-compatible growth
+Map demonstrated behaviors to concrete work functions and deliverables (e.g. developer productivity, AI enablement, AI evaluation/reliability, applied AI systems, technical discovery/prototyping, financial operations technology, product engineering, or other evidence-supported roles). For each plausible direction explain what the person would actually be paid to do, which evidence supports fit, which gaps could prevent hiring or success, what advancing models might commoditize, how the work would demonstrate business value, and which portable expertise could compound. Distinguish current readiness from potential after development. Consider internal roles and work that does not require constant external client interaction. Do not guarantee job safety or assume a career pivot is necessary.
+
+Derive a development strategy from observed behavior under real incentives rather than prescribe a standalone curriculum. Embed learning and evidence collection in the existing work/AI workflow, automate recordkeeping where practical, and use immediate real-world feedback. Identify one or two high-leverage changes that do not require a new habit of evening study, tests, or manual logging. Explicitly connect each to the evidence. Identify meaningful measures of progression and actual output. If independent knowledge gaps require effort, say so rather than imply that workflow automation alone can fix them.
+
+## 9. Deliverables
+Write a complete fresh local report and supporting evidence ledger under the v4 output folder. Include research question, data coverage, sampling and exclusions, costs, authorship, findings across all six tracks, representative cases including failures, counterfactual quality, progression, competing hypotheses, scorer disagreements, career hypotheses and habit-compatible development strategy. Include a short executive conclusion that answers the question directly; avoid a generic competency scorecard.
+
+Return a compact shareable AUDIT v4 block in final chat, about 2,500–4,000 characters if needed for meaningful evidence. Include only nonconfidential derived information suitable for the receiving environment. No private identifiers, proprietary examples, internal paths, raw work transcripts or concealed/encoded restricted information. Plain shorthand is sufficient. Do not publish findings.
+
+AUDIT v4
+COVERAGE: sources; eligible chains; representative/targeted/matched counts; dates; missing.
+METHOD: sampling; full-context/tool evidence; authorship confidence; checks; cost.
+VALUE: strongest evidenced human contributions; actual outcomes; confidence.
+DOUBT: justified/unjustified/unknown; improvements/nochange/regressions; comparator limits.
+CREATIVITY: contextual novelty; feasibility; convergence; utility; strongest positive and negative patterns.
+ORCHESTRATION: actual human-originated strategies; results; failures; repeatability.
+OUTPUT: observed scope/complexity/delivery changes; verified metrics or unknown.
+KNOWLEDGE: independent strengths/gaps; assisted effectiveness; retention/transfer.
+HABITS: observed engagement/follow-through conditions; counterexamples.
+TREND: early/mid/recent comparable tasks and actual evolving scope, separately.
+COUNTERFACTUAL: observed paired evidence vs inference; confounding; what cannot be claimed.
+COUNTEREVIDENCE: strongest alternative interpretations and reviewer disagreements.
+CAREER: top evidence-based directions; readiness/gaps; AI exposure; concrete value.
+NEXT: habit-compatible work changes and measures.
+LIMITS: unresolved questions and confidence.
 END AUDIT
 
-## Completion check
-Before finalizing, verify that the actual evidence inventory and analysis exist, user and AI contributions are separated, both positive and negative episodes are represented, every rating is evidence-linked, and independent verification occurred or its absence is reported. Report partial coverage honestly. If a source or agent is unavailable, keep going rather than stopping the whole audit.
-
-Begin now.
-
-## Authorship reconstruction (shared protocol)
-
-Use provenance first and writing style only as a secondary clue. Build a small, locally verified reference sample of clearly human-authored spontaneous messages and clearly agent-generated prompts. Compare message length, typos, informal abbreviations, sentence fragments, punctuation, formatting and instruction structure. Do not use generic AI detectors, a grammar threshold or style alone as proof; polished human text and informal AI text are both possible.
-
-For available local Claude Code and VS Code histories, parse both user and assistant turns using Python. Preserve timestamps, session identifiers, message roles and any reliable tool-call or relay metadata. Normalize whitespace and formatting, match exact or near-duplicate text across sources, and inspect chronological ordering and surrounding turns. Distinguish copied code, quoted material, template prompts, agent-generated relay text and human additions. Do not assume every user-role message was independently written by the operator. If no matching source exists, that is not proof of human authorship.
-
-For each reasoning episode, record:
-- wording origin: human / agent / mixed / unknown;
-- idea origin: human / agent / mixed / unknown;
-- evidence: source match, chronology, direct trace, contextual evidence or style-only;
-- attribution confidence: high / medium / low.
-
-A human can originate a useful idea even when an agent expands it into a polished specification. Credit only the independently evidenced human contribution, and assess delegation/orchestration separately. Do not downgrade reasoning because of spelling or grammar. Exclude uncertain or style-only attributions from strong claims of independent competence; report how many remain unresolved. Notion may have to inspect its own accessible conversation history separately; reconcile suitable derived findings with local evidence rather than assuming cross-platform transcript access.
+Execute the investigation now. Do not just review the prompt or ask the operator to take tests.

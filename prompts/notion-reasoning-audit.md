@@ -11,3 +11,17 @@ Execute an evidence-based review of my historical Notion AI interactions. Focus 
 7. Produce a handoff headed SOURCE AUDIT v3 / NOTION, listing coverage, authorship counts, episode IDs, provisional scores, creative reasoning, finance/business knowledge, strengths, gaps, counterevidence, cross-source overlaps and uncertainties. Use only content suitable for the intended receiving environment. If direct handoff is unavailable, leave the report in place and return its location. Do not move restricted material or publish results.
 
 Do not make a final career verdict. Claude Code is responsible for reconciling this source audit with the others. Use actual evidence, not praise or IQ estimates. Execute now rather than merely explaining how.
+
+## Authorship reconstruction (shared protocol)
+
+Use provenance first and writing style only as a secondary clue. Build a small, locally verified reference sample of clearly human-authored spontaneous messages and clearly agent-generated prompts. Compare message length, typos, informal abbreviations, sentence fragments, punctuation, formatting and instruction structure. Do not use generic AI detectors, a grammar threshold or style alone as proof; polished human text and informal AI text are both possible.
+
+For available local Claude Code and VS Code histories, parse both user and assistant turns using Python. Preserve timestamps, session identifiers, message roles and any reliable tool-call or relay metadata. Normalize whitespace and formatting, match exact or near-duplicate text across sources, and inspect chronological ordering and surrounding turns. Distinguish copied code, quoted material, template prompts, agent-generated relay text and human additions. Do not assume every user-role message was independently written by the operator. If no matching source exists, that is not proof of human authorship.
+
+For each reasoning episode, record:
+- wording origin: human / agent / mixed / unknown;
+- idea origin: human / agent / mixed / unknown;
+- evidence: source match, chronology, direct trace, contextual evidence or style-only;
+- attribution confidence: high / medium / low.
+
+A human can originate a useful idea even when an agent expands it into a polished specification. Credit only the independently evidenced human contribution, and assess delegation/orchestration separately. Do not downgrade reasoning because of spelling or grammar. Exclude uncertain or style-only attributions from strong claims of independent competence; report how many remain unresolved. Notion may have to inspect its own accessible conversation history separately; reconcile suitable derived findings with local evidence rather than assuming cross-platform transcript access.

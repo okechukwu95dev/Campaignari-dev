@@ -1,0 +1,14 @@
+{
+  "id": "Q20261206",
+  "title": "The arcade insurance deal",
+  "prompt": "An arcade machine earns $100 tomorrow with probability 80%, but loses $200 with probability 20%. A protection plan costs $25 and reimburses the entire $200 loss if it occurs. By how much does buying the plan change expected net earnings?",
+  "options": [
+    "Decreases them by $25",
+    "Increases them by $40",
+    "Increases them by $15",
+    "Increases them by $175"
+  ],
+  "correct": 2,
+  "concept": "Expected value of insurance",
+  "explanation": "The expected reimbursement is 0.20 × $200 = $40. Subtract the certain $25 premium: expected earnings increase by $15."
+}

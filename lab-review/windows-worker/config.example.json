@@ -1,0 +1,9 @@
+{
+  "control_repo": "OWNER/PRIVATE-REPO",
+  "allowed_authors": ["your-github-login"],
+  "work_repo": "",
+  "poll_seconds": 60,
+  "job_timeout_minutes": 30,
+  "codex_path": "",
+  "model": ""
+}

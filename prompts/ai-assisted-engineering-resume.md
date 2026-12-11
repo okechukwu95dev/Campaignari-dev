@@ -1,0 +1,11 @@
+# AI-assisted engineering — resume contribution review
+
+Review my actual contributions to AI-assisted software development and internal developer tooling using authorized work records in the approved internal environment. This supplements `engineering-contribution-summary.md` and `resume-writing-examples.md`.
+
+Start with the internal tools I built for my team and the demonstration pipeline I developed to turn software releases and user manuals into video tutorials using Claude Code, Chrome DevTools Protocol (CDP), Playwright and Google Vids. Establish exactly what I built, how the tools interacted, which steps were automated, how the output was validated, and whether the work was a prototype, a recurring workflow or adopted by other engineers.
+
+Look for other relevant contributions I may have overlooked: reusable agent workflows, automated browser interactions, developer productivity tooling, documentation generation, testing, debugging, code review, release automation, internal knowledge retrieval, and engineering practices that enable other developers to use AI effectively. Distinguish simply using an AI coding assistant from designing repeatable engineering workflows around it.
+
+For each contribution, explain the problem, my implementation, technical decisions, evidence of actual use, limitations and impact. Identify the strongest transferable examples for senior frontend, applied AI, developer productivity and product engineering roles. Produce 3–5 concise resume bullets in my existing technical writing style, followed by a short interview explanation for each and any claims I need to verify. Prefer evidence-backed engineering outcomes over buzzwords. Do not claim production deployment, team-wide adoption, time savings, full automation or ownership unless supported by evidence.
+
+Use only information authorized for this purpose. Do not disclose internal source code, system identifiers, customer information, proprietary release details, confidential metrics or raw work records. Keep detailed evidence within the authorized internal environment; return only a sanitized, externally shareable summary to me through an approved channel. Do not upload the output or internal evidence to this public repository.

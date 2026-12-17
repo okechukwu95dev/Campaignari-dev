@@ -1,133 +1,105 @@
-# In Futures Town: line-by-line learner questions
+# Futures Town: questions by line
 
-The numbers identify reading stops, not ticket line numbers. Match them to the source ticket inside the approved work environment. Some stops cover more than one sentence. This public worksheet contains only generalized learner questions. Do not add ticket text, concrete account identifiers, internal names, work links, or answers based on private sources here.
+Numbering follows the stops in the walkthrough. Ticket text is omitted. Brackets replace private names or identifiers. The questions keep the spoken wording, including repetitions and rough phrasing.
 
-## 01 · What is an account?
-- What is an account in the first place? Is it anything like my login and balance at a crypto exchange, or is it a different institutional record? Where does the analogy stop working?
-- Is the account owned by a firm, associated with an organization, or treated as an entity of its own? Can the word "account" refer to the firm or organization itself here?
-- Where should I picture it in the hierarchy? What makes an account a detail account? What makes another a master account? Is master a level, type, role, or something else?
-- Which of those meanings come from the finance business, and which are choices made by the software?
+## Line 1
 
-## 02 · What is a party relationship?
-- Did the preceding step create two detail accounts? Which one does "first" refer to?
-- What is a party in plain English? What does a party relationship connect in this workflow?
-- What other relationship categories exist? What is special about this one and why is it needed here?
-- Are accounts required to be associated with parties? Why not put everything in one account? Carry forward the account and entity definitions from stop 01.
+What the hell is a detail account? What is a detail account? What is a master account? What are accounts? Is it like when a retail and crypto I open an account on an exchange, is it an institutional account? What is an account on the first place? Is it an account under a certain firm or organization? What is an account? At what level do we think of accounts in this case? Or is is that there is a level, details and master or whatever. Is a master account a firm? Is a master account an org? I know in [app], there's different levels for entity, is that what they mean by account? Are all accounts either firms or orgs?
 
-## 03 · What does it mean to clone a transaction?
-- What is a futures transaction as a business event? What is a transaction object as a stored record?
-- What does the verb "clone" mean here? Can you show a few fictional original-and-clone examples side by side?
-- Which properties identify the clone and connect it to the original? Which can change or must stay the same, including dates, source, account, and record identity? Prove this from a schema, code, or test.
-- Is a local copy of an upstream trade the same sort of copy as a business clone, or are they separate ideas? Why is the clone created?
-- Which futures fields does the system actually use? Which originate in an upstream feed, file transfer, other service, or manual entry? If a message topic is involved, trace what supplies it and what it contains rather than guessing.
+## Line 2
 
-## 04 · Why clone, and in which direction?
-- Carry forward the preceding questions about what the original and cloned records contain.
-- Can a transaction be cloned from detail to master, master to detail, or both? Which rules select direction and eligibility? What happens if no rule is configured?
-- What does the business gain from cloning? Why create a new representation instead of just linking to the original?
+Already don't know what related master and the detail accounts are. So it's like, are there two detail accounts? Why are we saying first? Did the first line say there were two detail accounts? Isn't that question so and then I have no idea what a party relationship is, is the second thing also. What is a party? What kind of relationships are there apart from this one? Is there other category there? Relationships, what makes this one special? Understand how they connect, or it's relevant here. How do accounts need to be in parties? What if there's one account for everything? Third question.
 
-## 05 · What changes when I remove a relationship?
-- Can several detail accounts link to one master? Can one link to several masters? Are duplicates allowed or blocked? Where is that enforced?
-- Is the relationship stored on an account, in a separate record, or somewhere else? What changes in each object when the link is removed?
-- What actually performs the update: a setter, a service function, a repository operation, an event handler, or another mechanism? Which business rules and clone or duplicate checks apply?
-- Which files tell the story? Explain the nouns and verbs in plain English first, then map them to verified types and functions. Go line by line only where it helps.
+## Line 3
 
-## 06 · What are account economics and OTE?
-- What does "entity economics" mean for an account? Is it a calculation, a group of values, a stored record, a UI projection, or some combination? What is calculated, at what level, and for whom?
-- What is OTE? What nouns and verbs would you use to explain it to someone who studied basic economics but has never traded futures? Is the metric or label futures-specific? Do other assets have an equivalent?
-- How does OTE differ from realized profit and loss, margin, fees, and other figures displayed alongside it? Where do formulas and conditional rules come from? Which inputs are calculated internally versus supplied externally?
-- If margin or an exchange-specific source might be involved, what evidence confirms or rules it out? Who actually uses the resulting values downstream, and why?
-- Where is the account screen? Does it show these values in a header, column, filter, separate view, or dialog? Is there a per-asset view? What hydrates each surface? Where do the values live in records and events?
+So still the the brevity about detail and master account. You know, maybe each one there are. And when you clone the transaction, what exactly will the transaction, what is what are the key fields in a transaction object that say that this is the cloned transaction or what can change and what can't change? Can the date, etcetera, I don't know, or the source, maybe it's the source, that's why you're cloning, because you're like this one came from [upstream system]. If it's [app] and [upstream system] have it's own copy, I don't know. And let's have more of these cloned transaction objects. And what cloning exactly is, so the verb clone in this case means what? In a transaction object as a noun means what? More details there. In terms of futures, what does a futures transaction hold? What details are relevant to [app]? What details in the object that we store are relevant to that? Prove them. Transaction, transaction topic, where do we get the details we put transaction topic stuff from? Are they coming from a feed SFTP or something else?
 
-## 07 · How should I read a long configuration identifier?
-- Which word is the action, which phrase is a single property name, and which part is its value? Are we looking at one account description or separate concepts?
-- Is there really an object called an economic monitor transaction, or am I splitting the identifier incorrectly? What does the component measure, and is it connected to the economics from stop 06?
-- Is there a separate topic or event stream? What does the configuration control about cloning? Which role or event determines when a transaction is cloned?
-- Is my mental model of a carrying broker representing positions or balances for another broker or clearing arrangement correct? How is that different from a roll-up or omnibus account, and from actual clearing or reporting? Use a fictional example.
-- What kinds of futures accounts exist? When does the business need to create each kind, and which categories are special to the application?
+## Line 4
 
-## 08 · Why does the same property get another value?
-- Is the second setting intentional, a correction, a separate test run, or a typo? Which source resolves that?
-- Are the two values distinct roles? Do they describe a party on a transaction, an account, or a relationship? Does the master role here mean the same thing as the related master account earlier?
+This one is only is the same questions as before, but can transactions be cloned both ways or can they only be cloned from master account to detail or it doesn't matter? In terms of [app] especially if you don't have any rules around it. What is the point of the cloning? Why are we cloning?
 
-## 09 · What level of entity is being created?
-- Am I creating accounts under a firm, organizations under that firm, or something else? Is my firm → organization → account mental model correct?
-- What does each segment in the account notation mean? If a segment appears empty, is that meaningful? Where does the organization fit? Verify against the schema.
+## Line 5
 
-## 10 · How do we categorize accounts?
-- Do naming prefixes tell us the real account type, reflect a team convention, or merely name test data? Where, if anywhere, is that documented or enforced?
-- Can one account belong to several categories at once? Separate legal or entity hierarchy, account type, relationship role, and operational groupings used for reporting, cash movement, or end-of-day schedules.
-- Compare carrying broker, master, related master and roll-up. Which are industry concepts, which are system labels, and which may overlap?
+Okay, so I'm assuming reading now that we have two details account, two detail accounts under one master. How would the relationship work, how do those relationships work? Could you have multiple detail accounts linked to multiple masters? Or is it only a group of details can be on one master or a set of details per master? And you can't have duplicates. When you unlink them, what exactly changes on the accounts object on [app]? It's not like an array on the account object where you store a group link of details. Can you show me that on the code? So I could see the account object and and how do we interact with it? Is it Java functions, getters and setters? Are there rules and business rules around when you change stuff in account? Do we have checks for clones, duplicates, all those things? What files can I look at to explain them and can you explain it to me in plain English? Without code even. Line by line if possible, but it might not be necessary. Explain to me in terms of nouns and verbs and then you can show me what that means in code terms.
 
-## 11 · What happens when someone keys a transaction?
-- Does economics live on the account, in a separate record, or in a derived view? Do economics determine account type, or do type, configuration and relationships determine which economics you see?
-- Can a user toggle an account type or add a relationship that changes its role? What settings and features distinguish the roles we have discussed?
-- What does "key a transaction" mean in this case? Where would Operations do it manually, and how is that different from a transaction arriving via a feed?
-- What inputs are required, optional, derived, or auto-filled? Where do the defaults come from? How do selections or account setup change them?
-- Walk the data from entry and hydration through validation, database, search index, event publication, and downstream consumption, but only include steps you can establish. Who uses the result, when, and for what?
+## Line 6
 
-## 12 · What differs between the two broker accounts?
-- Carry forward the entry, default values, and downstream questions. Is a repeated broker reference intentional or a test typo? What was the intended starting state?
-- Are the accounts configured identically or differently? Can they belong to different organizations? Which values prefill differently and how can I prove it?
-- Are these accounts actually related to each other? Can a carrying broker also hold a master or related-master role? What happens to the economics at each level?
-- Can the system allocate exposure or margin by percentages across accounts? Who sets that, and is it relevant here or a separate feature?
+Did they say open trade equity or OTE, by the way, before I say my explanation?
 
-## 13 · Which accounts show OTE?
-- What are the actual inputs to OTE, not just its acronym? Reuse the earlier formula questions.
-- Can any account carry or display it, or does it require a certain role, position, or account type?
+What is account screen on the UI? What does entity economics for an account? What exactly is entity economics for an account or in cases in general, if it's calculation, if that's I'm assuming what it is, what is it calculating? What are those calculations do for people downstream? Do we get the formulas from somewhere? Do we get is it stuff like if's and conditions? How do we know how to get them? Is it stuff like margin? Do we get it from the margin engine like [system] or the [market server] depending on which exchange we're calculating margins for? Uh. Uh. The account screen, what hydrates the account screen? Is there a different screen to look at the entity economics per account or are they just a column on the account screen? Where we can filter, or is it just like we have to open a dialog for each for the account and look at different things to calculate the economics per asset that they own? Like, how is how are they all related? Where do they live on each object or topic?
 
-## 14 · Why should the first pair match?
-- Where was the receiving account created, and which earlier action actually links the first pair? Is it an account relationship or a role/value on a particular transaction?
-- Which values or positions flow across the connection, in which direction, and under what conditions would their economics match? Are the values copied, recomputed, or independently sourced?
+It's like what the fuck is OTE? And it's like, is it a type of calculation and it's like what other types do we have? Is it future specific, or are there asset types have it? What does that mean? In this case, can you explain it to me in nouns and verbs, like a non-futures person, a non-finance person who understands, but who has basic 2019, 2012 curriculum economics for me in Nigerian school, who had no future and stuff like that? Obviously, that's exaggerating, but you get what I mean.
 
-## 15 · Does that reasoning apply to the second pair?
-- Repeat the preceding questions for the second pair. Verify its own setup and expected result rather than assuming it matches the first. If the setup and expectation conflict, flag the conflict.
+## Line 7
 
-## 16 · What is a transaction party?
-- What is a party, what is a transaction party, and how are both different from an account-level party relationship?
-- What party roles are supported here? When someone assigns or changes a transaction party, what changes in business terms, in stored data, and in downstream behavior?
+Which one is the verb there? Which one is a noun? It's just some-describe one type of account. Are they two different objects you're describing? Literally put an arrow. Did they use an arrow?
 
-## 17 · What does inventory mean here?
-- What is inventory, and how does it differ from a transaction or position? What do the Register-style views for transactions, exceptions and inventory represent? Are they scoped by account, trade, or both?
-- Why should the previous receiving account stop having inventory after the change? Is this an account unlink or a transaction-party reassignment? What actually stops counting?
-- Which economics should recalculate, and why is zero expected? Is it only OTE, or are fees, commissions and expenses involved? Prove or rule out each.
-- Is this actually a master/sub-account hierarchy, or did I carry the wrong analogy over from the first test?
+So here I would ask, what the hell is an economic monitor transaction? And does that have to do with the last line with economics that we talked about before? I'm guessing if I understood what the fuck economics were in an account, I might understand this. Does an economic monitor something that monitors the economics of different accounts? Is there a different topic for that? And what do party clone rules have to do to it? Is there a party clone rules for when you're at a certain things that happen with that topic or economic monitor or economics when you're cloning, when you're cloning certain stuff in accounts, cloning transactions I'm guessing in this case like we talked about in the first scenario in accounts. And I think I understand carry broker from what [colleague] said. But the type of account where you might have one, you might have one carry broker account that you use to show your balance and everything as one whole and other account and another exchange or something or another clearing service like let's say we have the American accounts and stuff at [firm], but we want to declare some stuff in [exchange]. So we take all the accounts here and then go clear them as one account [firm] as one entity in London. I don't know if that's correct. That that's what I understood by carry broker. Also have roll-up accounts and stuff. But I would like for the explanation of what the hell accounts are and different account types and why they're relevant in futures. When you can have different ones, what are the rules that make us have to create different kinds of accounts, account creation?
 
-## 18 · Why should the new receiving account reflect both transactions?
-- Verify the mental model: changing a relationship changes which records count, which can trigger recalculation. Which operations are genuinely links or unlinks, and which are updates at transaction level?
-- Which fields or relationship records prove the connection? Where are the rules implemented, and when were they introduced if approved history establishes that?
-- Why does the business need this rule in futures? Does it have to work this way? What do reporting, risk, compliance or other confirmed consumers actually do with the result?
-- Explain the business reason in plain English first, then show the evidence in code. Distinguish real consumers from plausible ones.
+## Line 8
 
-## 19 · What is an entity-level change, and what is a bust?
-- What relationship levels exist, and what features separate them? How do levels differ from types and roles?
-- What do bust and unbust mean in this specific application? Who or what initiates each, and for what reasons?
-- Is this an internal removal or restoration, an exchange notification, a clearing change, or something else? Which is actually demonstrated here?
-- What exactly is "related master" in this context, and which piece of economics should recalculate after the position changes?
+Question would be like how what does this mean? Was it just a typo or was this what do you meant to write on the last line? And it's like, are they different, are they different roles? Like, so is it-is it something on the master and then the related account? What does this mean? Perhaps read the entire paragraph to understand it. I don't get anything here.
 
-## 20 · When should OTE actually become zero?
-- Does it go to zero because all positions stopped counting, or because of some special rule? What if one position remains or another position was entered independently?
-- Trace the example from entry to original and clone to removal. Is the displayed inventory wrong, is inventory right and the calculated number stale, or are both wrong?
-- Is the receiving account a top-level roll-up or simply playing a role on a transaction? Verify rather than assume.
+## Line 9
 
-## 21 · What do the UI and the current-date record show?
-- Where are the exact UI surfaces, and what is each showing? Why is a figure in the account header rather than only in a dialog?
-- Are the account and entity values the same stored result, different projections, or separately derived? What feeds each? Are there separate topics or a join, and where does the code prove that?
-- What does a current-date record mean here: calendar date, business date, settlement date, or another key? Can the user look up a past state?
-- Where do the two paths converge or diverge, and why could both display the same incorrect number? Point to the backend and frontend places to inspect.
+Okay, so I'm assuming when we say add to your account entities, we're adding two new firms or we're adding two new orgs to the [firm]. I think I get this because the hierarchy of [app] is firm, org, account. Firm is the top level, then each firm has multiple orgs and multiple orgs have different accounts. So here we're adding to the [firm], to new entities, account [first] and [second]. That's my question here.
 
-## 22 · Why does the add path work?
-- What makes adding a link or position trigger the correct recalculation? Which handler or event proves it?
-- Which parts of the earlier questions about relationship types, business need, and downstream effects does this answer, and which stay open? Compare addition and removal without assuming they are symmetric.
+## Line 10
 
-## 23 · Follow the removal verb all the way through
-- Who or what removes positions: an Operations action, new trade, backend rule, relationship update, or something else? Which applies here? What other verbs act on the same records?
-- What is the actual entry point? Do not assume there is a dedicated endpoint. Starting there, walk each function or event in order: what it does, why it exists, what it changes, and who needs the result.
-- Distinguish account and position events. Does removal recalculate OTE, margin, risk, compliance or reports? Which consumers do something, and which do not?
-- Explain the timing: database write, search indexing, event publication and frontend refresh, including delays or async behavior. Which screens change? What evidence shows all of that and what is unknown?
-- Explain the sequence like a recipe, one action and one reason at a time, then give the real source references.
+My question is, do we have a-naming convention in [app], like the CV everywhere always carry brokers I'm always going to be related master. Do we put that anywhere in Notion? Is there anywhere written in stone, or this is just our convention that we conventionally-adapt-adapted and what other kind of accounts do we have, but I feel like I'll ask this before. We can have carry broker, we can have roll-up related master. How do we categorize-categorize these accounts? Are there different categories, different groups of categories we can put people into? We can have human can be a mammal, human can be male or female, human can be an animal, human can be a living or non-living thing. It's like there are different categories for different things like that, accounts. I know there are different types of ways that we segment stuff. We segment stuff by by-by how we write reports, by how we put our money out, by when we want to run our end of day things. That's how we categorize different things too and in different places. So it's like it's like a, I don't know-I-need to know more about accounts there. Yeah. In the futures in general and in [app]. In this case.
 
-## 24 · Why have two kinds of clones at all?
-- Compare an entity-level relationship with a transaction-level relationship. Why would the business need both, what triggers each, and why is each organized at that level?
-- Start from the bank or crypto account I understand. Explain which books or records change behind the scenes, where money or exposure is reflected, and how updates travel through the system. Point out exactly where the everyday analogy breaks.
-- Put the two paths side by side. Where do they share behavior, where do they diverge, and what should I inspect myself to prove it?
+## Line 11
+
+From this that accounts have economics on them, each account probably has some join to economics or the economics live on-live on the account, or one side of an account, we can set up economics or something economics we need for it. So the economics that determine the kind of account that we have or if there are characteristics of the account already set that make it a certain type of account, do we toggle-it can we add relationships to it? Do we toggle it as a master account or the master account now have certain things that the carry broker account, for example, can have and all that. It's like, what is a master versus carry broker versus related master versus this roll up? You know like, so many that they say that that in this case. And it's like when we-use an account, when they mean key transaction, it's like, do we do that, where do we do that on the first place? Do we go add transaction to account is somebody coming from a feed, like [upstream system] or something that's feeding our software or feeding our application or do somebody manually go into an account and do transaction to it? And when we are adding it, transactions on account, what is the required, non-required fields we have to fill in for it? What do we automatically populate from somewhere depending on what value you choose as you're creating the account? How does it get-hydrated? Where does it get stored? When does it go to the database? When is it on the Solar? When does it get to the topic? And who uses this information downstream and when do they get it? Do we have to put more-what do they use it for downstream? How are we. What else is it load?
+
+## Line 12
+
+Same as before, but why are we just changing-why are we, so we have two carry broker accounts with the exact same configuration and we could have just different orgs. I'm guessing in this case, are we about to put different values here according to them? What are those values pre-populated when we put certain stuff in, I don't know. Is there like, oh, you have a certain account and then if you put other settings, you divide stuff like 80-20, 80-60-40, I don't really know what happened. Tell me what happens when there's two different carry broker accounts with different configuration, are they related? Does master account, is anything about the master account affected? I'm guessing maybe the master account can decide how it wants to divide margin across them. Is that relevant here? All these things, I don't know. What does a carry broker? The carry broker investor, can a carry broker be master related master too?
+
+## Line 13
+
+So OTE is a type of economics that's calculated, but what is it based on? I think I already asked that. And it can exist in any type of account or is it only for a-specific type of account? So those are two questions there for that line.
+
+## Line 14
+
+Where does [broker account] come from? In the first place. Oh no, because we set those up. So we set carry worker accounts up and we set [detail account]. Okay, yeah, we said to them built up at the same time. But did we relate them any point in time? So now I'm pounding further and guessing all the stuff I was mindlessly doing before might not be related. But let me look back to see if we ever put those as relations and say like, oh, somehow if they have a certain relationship, then things on [detail account] can affect things on [broker account]. Or things like that, right? So I'm thinking now. So when they are related, economics change or-or-or-are dependent on each other on the account, that's what I'm guessing, even though I haven't thought about it clearly.
+
+## Line 15
+
+Same as before. I have not have any more questions beyond that other first one being answered. The-the last one being answered, sorry. So you can just copy and paste stuff from the last.
+
+## Line 16
+
+What is this transaction party? What is a party and what is a transaction party? Are they different? Is the same thing as the party relationships we did before. What categories of parties can we have? In this case, What is a transaction, what are the effects of making something a transaction party? I'm guessing even if that's the word way to ask what I'm asking about. Yeah, those are the questions I have. Might be stupid, but maybe the earlier explanations will make this part easier. That's it for this one. I don't really get much here. What is a transaction party? And it seems to be account related. some some relations, so I'm guessing relationship on an account.
+
+## Line 17
+
+Fuck-fuck is inventory now? Guessing inventory of an account. An account can have transactions, exceptions Transactions are accepting and inventory because I've seen those three in a register dropdown. I thought they were trade-specific like transaction-specific, not-not account-specific, but it looks like they are account-specific. So account register everything under that tab must be actually just account related. So you said it should have no inventory because the relationship has been removed or what? It's basically saying that the-the economics on the account will be recalculated because the party relationship isn't there anymore. So they're unrelated and and it's calculating something like a fee or a commission or some other calculation expense for the account when it's not related to the party anymore and it's not affects the final calculation in this case. So I'm assuming that it's a master account somehow at a sub account under that's been unlinked and And we are trying, trying to fix a bug where something's calculated wrongly.
+
+## Line 18
+
+I'm going to clarify for you linked or unlinked these accounts, but I'm assuming that the main gesture is that when accounts are linked or unlinked, the economics needs to be calculated. Actually, I do have another question here before I say over. It's like I need to see where the logic for this in the code is if I'm right by the way about like another linking and like what the rules around it is and when they were set and what that means in terms of plain English, what it means to the logic and what it means to the future world and why things have to be this way or not. Or do they have to be linked this way and what f-fields in both account objects mean-mean they are linked. How does it affect things downstream? How does it affect things for risk compliance and all these things, for reporting? All the other guys that probably consume for us.
+
+## Line 19
+
+So this is getting me more confident about a bug with linking-unlinking accounts, but now it's like, what the fuck is at the entity level? So accounts can be related at different levels. I need to know every single level from different types of account to the categories and this is adding-building up on the other questions I asked before, but different types of accounts and categories and the features that make things and see each category. And, uh, the fuck is busting unbusting? What does that mean in terms of [app]? Does it mean everybody in every exchange gets a certain update that this-this thing is going to be cleared by exchange? Who decides that? What are the reasons something will be busted or-and-or and all that. Um, also, related to master, I don't get the related to master part here, but I think I get recalculate other parts. Like if they particular part of the economics needs to be recalculated.
+
+## Line 20
+
+Or is it zero because this was the only position that we added as part of the related master that was part of a sub account when we were adding transactions that I was asking about, what do you mean by adding transaction earlier? So every other transaction to the entity, to a related master or the carry broker in this case, I'm assuming the carry broker is like a top-level account. A roll up stuff into, whatever. So the carry broker in this case, does that mean the inventory anymore, but it's still showing the inventory sub-account that was taken out from under it which I'm guessing is why they're saying I should take it out of your bug. But I haven't read the rest of it, so this is all I'm assuming at this point.
+
+## Line 21
+
+Yeah, I have no idea because as soon as the picture here that's showing that the-the-the error or it's-showing the error erroneous uh values and stuff. They're referring to, but it's like I probably have to ask the-the internal chat, but where is the UI they're referring to? Why are we showing stuff on this page and not just showing it to the dialog on the account? And stuff like that. What hydrates this page? Is it just the something that separate topic that comes and does a joint with stuff from the account? All that. Show me what this means in the code and the logic behind it, why they are linked and connected. That-I probably need more details than that that I even asked for in the level questions. They said OTE is incorrect in the entity. I don't know why we put current date record. Like, do we have a sort of correct of the entity too? Are is there a way we filter entities by their step-their, I don't know. their state on a certain date. We show entities on both the account page and the entity page. Get to doing it first. Are they two different topics? Do we join them somehow? We're in the code that that happens. And we also have economics that live on the account that live on the entity. I don't know. Are they the same thing?
+
+## Line 22
+
+Okay, I don't know, this is probably confirming a lot of things I've said in the previous lines or like-the five preceding lines to this one, where accounts are linked, even though I don't understand what links are at this point or what kind of accounts exist or why they need to be linked or what the relevant feature is Uh, or in complying with what it means for risk and other people downstream. It's like for some reason when we have them in our system-It's logic that needs to be applied to them like this where economics needs to be recalculated.
+
+## Line 23
+
+So, apart from removing positions and it's like, who is even the one that has to remove positions? Is it automatic when other trades come in? Is it operations people, the backend, everything manually move stuff around? It's like what other actions or verbs can we be deposited to apart from removing them? What other functions do we have that affect that same objects or affect the same or similar workflows we were removing positions? What other stuff can you do to that entity, I guess, is my question. And and is this on different from the account, from the account topic, the positions topic? When you say remove a position, what does it do? Do we recalculate it? Does it trigger a margin recalculation? Like show me everything that happens in the verb, verbs, when I say verbs, I mean functions, when we hit the remove positions endpoint or the remove positions servlet or whatever, if that's what that's how it's structured in our code. Now at this point, I'd like to go deep, so this is how removing a position means, almost bottom-plain English and codewise. Like if you say build a hamburger, for this example, it's like the function will have add bread, add wheat, add this, add that kind of verbs is what I'm talking about here. And why those things matter. Add bread for flavor, add wheat for crispiness. Add this because you need for your digestion downstream kind of verbs. Add lettuce, guys downstream need it later and stuff like that. So it's like what does risk do when removing a position? Do they have to recalculate anything? What does compliance, like all those things. If you see what I mean. Does it go to Solar immediately? Does DB store it immediately? Is there a lag? Does it propagate to every front-end screen? Kind of thing.
+
+## Line 24
+
+This is answering more questions. Sorry, this is answering more questions where it's like, looks like it is different categories, a different ways we can clone things. And at different levels, but it's like you have to explain all those things to me like a Khan Academy teacher would because now it's even more confusing. It's not I kind of understand what it means, but I don't understand what it means or why it needs to be done or why things are organized this way and all those are questions. I understand that as a man, I could have a bank account and I could do things with it and in crypto I can buy and sell, store certain assets from an exchange, but I have no idea what's happening behind it, how they're balancing their books, where my money is going, how it's propagating through their system. So I think that is why I'm asking these questions.

@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import re
 import signal
+import subprocess
+import sys
 import sqlite3
 import threading
 import wave
@@ -36,15 +38,27 @@ def canonical(text):
     return key
 
 
-def gate(meta, key, policy):
+class Excluded(Exception):
+    pass
+
+
+def preferences(title, channel, settings):
+    if channel in settings.get("excluded_channels", []):
+        raise Excluded
+    for phrase in settings.get("exclude", []):
+        if phrase.strip() and phrase.strip().casefold() in title.casefold():
+            raise Excluded
+
+
+def gate(meta, key, policy, settings=None):
     if (meta.get("id") != key or meta.get("_type", "video") != "video"
             or meta.get("is_live") or meta.get("track")
             or meta.get("channel_id") != policy["channel_id"]
             or meta.get("uploader_id") != policy["handle"]
-            or not 0 < (meta.get("duration") or 0) < 3600
-            or any(word.casefold() in meta.get("title", "").casefold()
-                   for word in policy.get("exclude", []))):
+            or not 0 < (meta.get("duration") or 0) < 3600):
         raise PermissionError
+    preferences(meta.get("title") or "", meta["channel_id"], settings or {})
+    preferences(meta.get("title") or "", meta["channel_id"], policy)  # legacy per-item exclusions
 
 
 def verify(path):
@@ -60,9 +74,28 @@ def verify(path):
             raise ValueError
 
 
-def extract(key, root, approved):
+def supplied(source, destination):
+    """Convert one operator-supplied local audio file. Never used for Slack text."""
+    source = source.resolve(strict=True)
+    if not source.is_file() or destination.exists():
+        raise ValueError("Expected an input file and a new output path")
+    with TemporaryDirectory(dir=destination.parent) as tmp:
+        path = Path(tmp)/"converted.wav"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
+                        "-format_whitelist", "wav,flac,mp3,ogg", "-i", str(source),
+                        "-map", "0:a:0", "-map_metadata", "-1", "-vn", "-ar", "44100",
+                        "-ac", "2", "-c:a", "pcm_s16le", str(path)], check=True, timeout=600)
+        verify(path)
+        path.rename(destination)
+
+
+def extract(key, root, approved, settings=None):
     policy = approved.get(key)
     if not policy or not policy.get("handle") or not policy.get("channel_id"):
+        raise PermissionError
+    if policy.get('basis', 'original') not in ('original', 'authorized', 'public-domain'):
+        raise PermissionError
+    if policy.get('basis', 'original') != 'original' and not str(policy.get('evidence') or '').strip():
         raise PermissionError
     url = "https://www.youtube.com/watch?v=" + key
     opts = dict(quiet=True, noplaylist=True, format="bestaudio/best", cachedir=False,
@@ -70,7 +103,7 @@ def extract(key, root, approved):
                 abort_on_unavailable_fragment=True)
     with yt_dlp.YoutubeDL(opts) as client:
         meta = client.extract_info(url, download=False)
-    gate(meta, key, policy)
+    gate(meta, key, policy, settings)
     target = root / (key + ".wav")
     if target.exists():
         verify(target)
@@ -78,7 +111,7 @@ def extract(key, root, approved):
 
     def check(item, *, incomplete=False):
         if not incomplete:
-            gate(item, key, policy)
+            gate(item, key, policy, settings)
 
     with TemporaryDirectory(dir=root) as tmp:
         opts.update(match_filter=check, outtmpl=str(Path(tmp)/"clip.%(ext)s"),
@@ -132,15 +165,18 @@ class Queue:
         try:
             if not key:
                 raise ValueError
-            self.web.chat_postMessage(**route, text="Checking original audio.")
-            wav = extract(key, self.root, self.config["approved"])
+            self.web.chat_postMessage(**route, text="Checking source and access.")
+            wav = extract(key, self.root, self.config.get("approved", {}), self.config.get("preferences", {}))
             verify(wav)
             state = "uncertain"
             self.web.files_upload_v2(**route, file=str(wav), filename=wav.name, title=wav.name)
             state = "sent"
         except Exception as error:
             message = "Delivery unconfirmed. Check the thread before retrying." if state == "uncertain" else (
-                "Original not approved." if isinstance(error, PermissionError) else "Check the link or conversion.")
+                "Excluded by your preferences." if isinstance(error, Excluded) else
+                "Rights record missing or source metadata mismatch." if isinstance(error, PermissionError) else
+                "Provider access failed." if isinstance(error, yt_dlp.utils.DownloadError) else
+                "Check the link or conversion.")
             try:
                 self.web.chat_postMessage(**route, text=message)
             except Exception:
@@ -183,4 +219,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 4 and sys.argv[1] == "--supplied":
+        supplied(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        raise SystemExit("Usage: worker.py [--supplied INPUT OUTPUT]")

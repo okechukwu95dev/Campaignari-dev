@@ -2,7 +2,7 @@
 
 One private Slack channel, one worker and one persistent queue. Post a reviewed original YouTube URL as a top-level message, optionally prefixed with `!audio `. The bot replies and uploads a verified stereo 44.1 kHz PCM16 WAV to the same thread. There is no inbound HTTP listener.
 
-Only list your own original recordings that you have permission to process and return. Each video needs explicit review. A channel name alone cannot establish rights. No automatic enrollment, cookies, sign-in workarounds, live streams, track-tagged media, playlists or arbitrary download hosts. Provider failures stop the job. Unlike the desktop workflow, personal exclusions are configuration, and this edition uses one cached file per video. It does not import desktop databases or credentials.
+Only list reviewed originals, authorized recordings or verified public-domain material you may process and return. Each video needs explicit review. A channel name alone cannot establish rights. No automatic enrollment, cookies, sign-in workarounds, live streams, track-tagged media, playlists or arbitrary download hosts. Provider failures stop the job. Unlike the desktop workflow, personal exclusions are configuration, and this edition uses one cached file per video. It does not import desktop databases or credentials.
 
 ## Run tests before connecting anything
 
@@ -28,11 +28,20 @@ The fixture synthesizes one second of 16 kHz mono FLAC. It mocks Slack and the p
   "team": "<workspace>",
   "channel": "<channel>",
   "users": ["<approved sender>"],
+  "preferences": {"exclude": [], "excluded_channels": []},
   "approved": {
-    "<video key>": {"handle": "<uploader handle>", "channel_id": "<source channel>", "exclude": []}
+    "<video key>": {"handle": "<uploader handle>", "channel_id": "<source channel>", "basis": "original"}
   }
 }
 ```
+
+   The private approved map is a durable owner-maintained rights register. Keep entries across upgrades. Legacy original entries without a basis remain valid. For basis `authorized` or `public-domain`, include a nonempty `evidence` reference to your review of the underlying work and recording. The software requires that record and rechecks source identity and metadata even on a cache hit. It cannot validate legal status itself. Remove a record to revoke access and restart after configuration changes. Empty approval allows submissions but no remote downloads. Optional case-insensitive phrases and exact channel exclusions start empty. They never grant rights.
+
+   To convert your own supplied WAV, FLAC, MP3 or Ogg file without any external lookup, mount one input and an empty writable output directory. The local command requires neither Slack nor a video ID. Keep both paths outside the repository. Give UID 10001 write access to the output directory.
+
+   ```sh
+   docker run --rm --network=none --read-only --tmpfs /tmp -v "$INPUT:/input:ro" -v "$OUTPUT_DIR:/result" audio-test python worker.py --supplied /input /result/audio.wav
+   ```
 
 4. Pin exactly one trusted owner SSH public key out of band in Git allowed-signers format in `owner.pub` (one line beginning with `owner ssh-ed25519 ` followed by the public key data). Keep the signing key off the worker. The owner creates a protected, linear `audio-approved` branch. Require review and passing checks, restrict pushes to the owner, disable force pushes and forbid bypass. **Do not sign a release until reviewing the entire diff from the last release**, including Dockerfile and dependencies. A signed tip approves its complete tree.
 5. Bootstrap a known-good release once from that reviewed checkout. Set HOST to the absolute trusted directory and BASELINE to the exact reviewed 40-character commit. Run only after authorizing the initial Slack connection.
@@ -63,3 +72,4 @@ SQLite commits each eligible timestamp before acknowledgment. A worker claims qu
 ## Dependencies
 
 Python (PSF License), [Slack SDK](https://github.com/slackapi/python-slack-sdk) (MIT), [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense for project code, see bundled notices) and [FFmpeg](https://ffmpeg.org/legal.html) (Debian build includes GPL components). Source only. Preserve upstream notices and meet source obligations if redistributing binaries or images. Python wheels are pinned by version and SHA-256. If Debian retires the pinned FFmpeg package, review and test a replacement before signing. The Python image tag is versioned but mutable.
+

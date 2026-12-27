@@ -79,3 +79,27 @@ class Flow(unittest.TestCase):
         for change in [dict(is_live=True), dict(track="track"), dict(channel_id="other")]:
             with self.assertRaises(PermissionError):
                 worker.gate({**self.meta, **change}, "Synthetic01", self.jobs.config["approved"]["Synthetic01"])
+
+    def test_preferences_and_rights(self):
+        key = self.meta["id"]
+        record = self.jobs.config["approved"][key]
+        meta = dict(self.meta, title="An example phrase")
+        worker.gate(meta, key, record, {})
+        for settings in [dict(exclude=["EXAMPLE phrase"]), dict(excluded_channels=["fixture"])]:
+            with self.assertRaises(worker.Excluded):
+                worker.gate(meta, key, record, settings)
+        with patch.object(worker.yt_dlp, "YoutubeDL") as client:
+            for rights in [{}, {key: dict(record, basis="public-domain")}]:
+                with self.assertRaises(PermissionError):
+                    worker.extract(key, self.root, rights, {})
+            client.assert_not_called()
+
+    def test_supplied(self):
+        src = self.root/"fixture.flac"
+        dst = self.root/"out.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                        "sine=frequency=500:duration=0.2", str(src)], check=True)
+        worker.supplied(src, dst)
+        worker.verify(dst)
+        with self.assertRaises(ValueError):
+            worker.supplied(src, dst)

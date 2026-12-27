@@ -43,6 +43,8 @@ class Excluded(Exception):
 
 
 def preferences(title, channel, settings):
+    # Optional owner choices only. Both lists start empty. No URL blocklist.
+    # Example structure: {"exclude": [], "excluded_channels": []}
     if channel in settings.get("excluded_channels", []):
         raise Excluded
     for phrase in settings.get("exclude", []):
@@ -90,6 +92,7 @@ def supplied(source, destination):
 
 
 def extract(key, root, approved, settings=None):
+    # Required external-source checks. Local supplied files never enter this path.
     policy = approved.get(key)
     if not policy or not policy.get("handle") or not policy.get("channel_id"):
         raise PermissionError

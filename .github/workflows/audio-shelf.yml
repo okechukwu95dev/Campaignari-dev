@@ -22,3 +22,4 @@ jobs:
       - run: docker build -t audio-test .
       - run: docker run --rm --network=none audio-test python -m unittest -v test_worker
       - run: REVISION=test SETTINGS_DIR=/tmp docker compose config --quiet
+      - run: python3 -B verify_switch.py

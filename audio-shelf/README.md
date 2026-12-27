@@ -14,7 +14,7 @@ docker build -t audio-test .
 docker run --rm --network=none audio-test python -m unittest -v test_worker
 ```
 
-The fixture synthesizes one second of 16 kHz mono FLAC. It mocks Slack and the provider transport and runs the yt-dlp FFmpeg postprocessor. Tests cover 44,100 output frames, truncation, authorization, duplicates and uncertain uploads. Update tests use local Git, disposable SSH keys and simulated Docker operations. CI never needs a deployment secret. Use a dedicated Linux container host, or a Linux environment with Docker Desktop integration.
+The fixture synthesizes one second of 16 kHz mono FLAC. It mocks Slack and the provider transport and runs the yt-dlp FFmpeg postprocessor. Tests cover 44,100 output frames, truncation, authorization, duplicates and uncertain uploads. Update unit tests use local Git, disposable SSH keys and simulated Docker operations. After building audio-test, run `python3 -B verify_switch.py` for an isolated Compose replacement, failed health check, rollback and queue persistence test. It uses a unique temporary volume and network-disabled fixture worker. CI never needs a deployment secret. Use a dedicated Linux container host, or a Linux environment with Docker Desktop integration.
 
 ## One-time owner setup
 
@@ -35,7 +35,7 @@ The fixture synthesizes one second of 16 kHz mono FLAC. It mocks Slack and the p
 }
 ```
 
-   The private approved map is a durable owner-maintained rights register. Keep entries across upgrades. Legacy original entries without a basis remain valid. For basis `authorized` or `public-domain`, include a nonempty `evidence` reference to your review of the underlying work and recording. The software requires that record and rechecks source identity and metadata even on a cache hit. It cannot validate legal status itself. Remove a record to revoke access and restart after configuration changes. Empty approval allows submissions but no remote downloads. Optional case-insensitive phrases and exact channel exclusions start empty. They never grant rights.
+   The private approved map is a durable owner-maintained rights register. Keep entries across upgrades. Legacy original entries without a basis remain valid. For basis `authorized` or `public-domain`, include a nonempty `evidence` reference to your review of the underlying work and recording. The software requires that record and rechecks source identity and metadata even on a cache hit. It cannot validate legal status itself. Remove a record to revoke access and restart after configuration changes. Empty approval allows submissions but no remote downloads. **Optional preferences** start empty. Edit only `preferences.exclude` for case-insensitive words or phrases and `preferences.excluded_channels` for exact channel IDs. Remove entries or use empty arrays to clear them. There is no URL preference blocklist. **Required external verification** uses the separate approved map. They never grant rights.
 
    To convert your own supplied WAV, FLAC, MP3 or Ogg file without any external lookup, mount one input and an empty writable output directory. The local command requires neither Slack nor a video ID. Keep both paths outside the repository. Give UID 10001 write access to the output directory.
 
@@ -72,4 +72,3 @@ SQLite commits each eligible timestamp before acknowledgment. A worker claims qu
 ## Dependencies
 
 Python (PSF License), [Slack SDK](https://github.com/slackapi/python-slack-sdk) (MIT), [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense for project code, see bundled notices) and [FFmpeg](https://ffmpeg.org/legal.html) (Debian build includes GPL components). Source only. Preserve upstream notices and meet source obligations if redistributing binaries or images. Python wheels are pinned by version and SHA-256. If Debian retires the pinned FFmpeg package, review and test a replacement before signing. The Python image tag is versioned but mutable.
-

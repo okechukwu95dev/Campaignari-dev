@@ -103,3 +103,17 @@ class Flow(unittest.TestCase):
         worker.verify(dst)
         with self.assertRaises(ValueError):
             worker.supplied(src, dst)
+
+    def test_release_flags_and_diagnostics(self):
+        flags = worker.features()
+        self.assertEqual(set(flags), {"show_progress", "show_output_format"})
+        self.assertFalse(worker.features({"show_progress": False})["show_progress"])
+        for invalid in [{"unknown": True}, {"show_progress": "false"}, []]:
+            with self.assertRaises(ValueError):
+                worker.features(invalid)
+        with patch.object(worker.yt_dlp, "YoutubeDL") as client:
+            link = self.event["text"]
+            self.assertEqual(worker.diagnose({}, link)["status"], "blocked")
+            self.assertEqual(worker.diagnose(self.jobs.config, link)["status"], "pending")
+            self.assertEqual(worker.diagnose({}, "invalid")["status"], "invalid")
+            client.assert_not_called()

@@ -72,3 +72,9 @@ SQLite commits each eligible timestamp before acknowledgment. A worker claims qu
 ## Dependencies
 
 Python (PSF License), [Slack SDK](https://github.com/slackapi/python-slack-sdk) (MIT), [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense for project code, see bundled notices) and [FFmpeg](https://ffmpeg.org/legal.html) (Debian build includes GPL components). Source only. Preserve upstream notices and meet source obligations if redistributing binaries or images. Python wheels are pinned by version and SHA-256. If Debian retires the pinned FFmpeg package, review and test a replacement before signing. The Python image tag is versioned but mutable.
+
+## Release flags and read-only checks
+
+[features.json](features.json) is the complete public display schema and default set. Only two Boolean keys are accepted. `show_progress` controls the initial thread reply. `show_output_format` adds format details to that reply. The updater fetches the file with the signed release tree, packages it in the image and runs tests that validate the keys and types before replacement. There is no separate network fetch or executable configuration. A private top-level `"features": {"show_progress": false}` in config.json overrides the corresponding release default. Personal words, phrases and channel preferences stay in the private preferences object. Restart the worker after editing private settings.
+
+With the running service and revision variables set, use `docker compose exec -T worker python worker.py --check "$URL"` to inspect effective display flags and a reason without network access, queue writes or Slack messages. Invalid means malformed input. Blocked means a missing or incomplete review. Pending means the review is recorded but live validation still applies. No feature flag changes authorization, access controls or provider behavior.

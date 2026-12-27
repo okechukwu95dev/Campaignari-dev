@@ -3,3 +3,4 @@
 !test_worker.py
 !requirements.txt
 !Dockerfile
+!features.json

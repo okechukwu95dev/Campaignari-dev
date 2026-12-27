@@ -19,6 +19,19 @@ from slack_sdk.socket_mode import SocketModeClient
 from slack_sdk.socket_mode.response import SocketModeResponse
 
 
+def features(private=None):
+    defaults = json.loads(Path(__file__).with_name("features.json").read_text())
+    keys = {"show_progress", "show_output_format"}
+    if not isinstance(defaults, dict) or set(defaults) != keys:
+        raise ValueError("Invalid release flag names")
+    override = {} if private is None else private
+    if not isinstance(override, dict) or set(override) - keys:
+        raise ValueError("Unknown private flag")
+    if any(type(value) is not bool for source in (defaults, override) for value in source.values()):
+        raise ValueError("Expected Boolean flags")
+    return {**defaults, **override}
+
+
 def canonical(text):
     link = text.strip().removeprefix("!audio ").strip().strip("<>").split("|")[0]
     u = urlsplit(link)
@@ -91,15 +104,34 @@ def supplied(source, destination):
         path.rename(destination)
 
 
+def review_status(policy):
+    if not isinstance(policy, dict) or not policy.get("handle") or not policy.get("channel_id"):
+        return "Missing source review or uploader identity."
+    if policy.get("basis", "original") not in ("original", "authorized", "public-domain"):
+        return "Unknown rights basis."
+    evidence = policy.get("evidence")
+    if policy.get("basis", "original") != "original" and not (isinstance(evidence, str) and evidence.strip()):
+        return "Missing review evidence."
+    return None
+
+
+def diagnose(cfg, link):
+    flags = features(cfg.get("features"))
+    try:
+        key = canonical(link)
+    except ValueError:
+        return dict(features=flags, status="invalid", reason="Expected one supported HTTPS video link.")
+    reason = review_status(cfg.get("approved", {}).get(key))
+    return dict(features=flags, status="blocked" if reason else "pending",
+                reason=reason or "Review recorded. Live identity, metadata, preferences and access still require checks.")
+
+
 def extract(key, root, approved, settings=None):
     # Required external-source checks. Local supplied files never enter this path.
     policy = approved.get(key)
-    if not policy or not policy.get("handle") or not policy.get("channel_id"):
-        raise PermissionError
-    if policy.get('basis', 'original') not in ('original', 'authorized', 'public-domain'):
-        raise PermissionError
-    if policy.get('basis', 'original') != 'original' and not str(policy.get('evidence') or '').strip():
-        raise PermissionError
+    reason = review_status(policy)
+    if reason:
+        raise PermissionError(reason)
     url = "https://www.youtube.com/watch?v=" + key
     opts = dict(quiet=True, noplaylist=True, format="bestaudio/best", cachedir=False,
                 retries=0, extractor_retries=0, fragment_retries=0,
@@ -132,6 +164,7 @@ def extract(key, root, approved, settings=None):
 class Queue:
     def __init__(self, root, config, web):
         self.root, self.config, self.web = root, config, web
+        self.flags = features(config.get("features"))
         self.db = root / "jobs.sqlite"
         with closing(sqlite3.connect(self.db)) as db, db:
             if db.execute("PRAGMA user_version").fetchone()[0] not in (0, 1):
@@ -168,7 +201,9 @@ class Queue:
         try:
             if not key:
                 raise ValueError
-            self.web.chat_postMessage(**route, text="Checking source and access.")
+            if self.flags["show_progress"]:
+                suffix = " Output: 44.1 kHz stereo PCM16 WAV." if self.flags["show_output_format"] else ""
+                self.web.chat_postMessage(**route, text="Checking source and access." + suffix)
             wav = extract(key, self.root, self.config.get("approved", {}), self.config.get("preferences", {}))
             verify(wav)
             state = "uncertain"
@@ -224,7 +259,9 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "--supplied":
         supplied(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--check":
+        print(json.dumps(diagnose(json.loads(Path("/run/secrets/config").read_text()), sys.argv[2])))
     elif len(sys.argv) == 1:
         main()
     else:
-        raise SystemExit("Usage: worker.py [--supplied INPUT OUTPUT]")
+        raise SystemExit("Usage: worker.py [--supplied INPUT OUTPUT | --check URL]")

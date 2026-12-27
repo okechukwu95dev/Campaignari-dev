@@ -1,0 +1,26 @@
+name: original-audio
+services:
+  worker:
+    image: original-audio:${REVISION:?approved revision required}
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    volumes: ["jobs:/data"]
+    secrets: [config, bot, app]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; exit(int(not Path('/tmp/ready').exists()))"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+volumes:
+  jobs: {}
+secrets:
+  config:
+    file: ${SETTINGS_DIR:?}/config.json
+  bot:
+    file: ${SETTINGS_DIR:?}/bot
+  app:
+    file: ${SETTINGS_DIR:?}/app

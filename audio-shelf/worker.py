@@ -1,0 +1,186 @@
+"""Single-worker Socket Mode listener for individually reviewed originals."""
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import sqlite3
+import threading
+import wave
+from contextlib import closing
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
+
+import yt_dlp
+from slack_sdk import WebClient
+from slack_sdk.socket_mode import SocketModeClient
+from slack_sdk.socket_mode.response import SocketModeResponse
+
+
+def canonical(text):
+    link = text.strip().removeprefix("!audio ").strip().strip("<>").split("|")[0]
+    u = urlsplit(link)
+    if u.scheme != "https" or u.username is not None or u.port is not None:
+        raise ValueError
+    if u.hostname == "youtu.be":
+        key = u.path[1:]
+    elif u.hostname in ("youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"):
+        if u.path == "/watch":
+            key, = parse_qs(u.query).get("v", [])
+        else:
+            key = re.sub("^/(shorts|embed|live)/", "", u.path)
+    else:
+        raise ValueError
+    if not re.fullmatch("[A-Za-z0-9_-]{11}", key):
+        raise ValueError
+    return key
+
+
+def gate(meta, key, policy):
+    if (meta.get("id") != key or meta.get("_type", "video") != "video"
+            or meta.get("is_live") or meta.get("track")
+            or meta.get("channel_id") != policy["channel_id"]
+            or meta.get("uploader_id") != policy["handle"]
+            or not 0 < (meta.get("duration") or 0) < 3600
+            or any(word.casefold() in meta.get("title", "").casefold()
+                   for word in policy.get("exclude", []))):
+        raise PermissionError
+
+
+def verify(path):
+    with path.open("rb") as f:
+        h = f.read(12)
+    if h[:4] != b"RIFF" or h[8:] != b"WAVE" or int.from_bytes(h[4:8], "little")+8 != path.stat().st_size:
+        raise ValueError
+    with wave.open(str(path)) as f:
+        if f.getparams()[:3] != (2, 2, 44100) or not f.getnframes():
+            raise ValueError
+        f.setpos(f.getnframes()-1)
+        if len(f.readframes(1)) != 4:
+            raise ValueError
+
+
+def extract(key, root, approved):
+    policy = approved.get(key)
+    if not policy or not policy.get("handle") or not policy.get("channel_id"):
+        raise PermissionError
+    url = "https://www.youtube.com/watch?v=" + key
+    opts = dict(quiet=True, noplaylist=True, format="bestaudio/best", cachedir=False,
+                retries=0, extractor_retries=0, fragment_retries=0,
+                abort_on_unavailable_fragment=True)
+    with yt_dlp.YoutubeDL(opts) as client:
+        meta = client.extract_info(url, download=False)
+    gate(meta, key, policy)
+    target = root / (key + ".wav")
+    if target.exists():
+        verify(target)
+        return target
+
+    def check(item, *, incomplete=False):
+        if not incomplete:
+            gate(item, key, policy)
+
+    with TemporaryDirectory(dir=root) as tmp:
+        opts.update(match_filter=check, outtmpl=str(Path(tmp)/"clip.%(ext)s"),
+                    postprocessors=[dict(key="FFmpegExtractAudio", preferredcodec="wav")],
+                    postprocessor_args={"extractaudio+ffmpeg_o":
+                                        ["-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le"]})
+        with yt_dlp.YoutubeDL(opts) as client:
+            client.process_ie_result(meta, download=True)
+        path = Path(tmp)/"clip.wav"
+        verify(path)
+        path.replace(target)
+    return target
+
+
+class Queue:
+    def __init__(self, root, config, web):
+        self.root, self.config, self.web = root, config, web
+        self.db = root / "jobs.sqlite"
+        with closing(sqlite3.connect(self.db)) as db, db:
+            if db.execute("PRAGMA user_version").fetchone()[0] not in (0, 1):
+                raise ValueError("Unsupported ledger version")
+            db.execute("CREATE TABLE IF NOT EXISTS jobs(ts TEXT PRIMARY KEY, video TEXT, state TEXT)")
+            db.execute("PRAGMA user_version=1")
+
+    def receive(self, client, request):
+        payload = request.payload
+        event = payload.get("event", {})
+        if (request.type == "events_api" and payload.get("team_id") == self.config["team"]
+                and event.get("type") == "message" and event.get("channel") == self.config["channel"]
+                and event.get("user") in self.config["users"] and event.get("ts")
+                and not any(event.get(k) for k in ("bot_id", "subtype", "thread_ts"))
+                and "http" in event.get("text", "")):
+            try:
+                key = canonical(event["text"])
+            except ValueError:
+                key = None
+            with closing(sqlite3.connect(self.db)) as db, db:
+                db.execute("INSERT OR IGNORE INTO jobs VALUES(?,?,'queued')", (event["ts"], key))
+        client.send_socket_mode_response(SocketModeResponse(envelope_id=request.envelope_id))
+
+    def step(self):
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            job = db.execute("SELECT ts,video FROM jobs WHERE state='queued' ORDER BY rowid LIMIT 1").fetchone()
+            if not job:
+                return False
+            ts, key = job
+            db.execute("UPDATE jobs SET state='working' WHERE ts=?", (ts,))
+        route = dict(channel=self.config["channel"], thread_ts=ts)
+        state = "failed"
+        try:
+            if not key:
+                raise ValueError
+            self.web.chat_postMessage(**route, text="Checking original audio.")
+            wav = extract(key, self.root, self.config["approved"])
+            verify(wav)
+            state = "uncertain"
+            self.web.files_upload_v2(**route, file=str(wav), filename=wav.name, title=wav.name)
+            state = "sent"
+        except Exception as error:
+            message = "Delivery unconfirmed. Check the thread before retrying." if state == "uncertain" else (
+                "Original not approved." if isinstance(error, PermissionError) else "Check the link or conversion.")
+            try:
+                self.web.chat_postMessage(**route, text=message)
+            except Exception:
+                pass
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("UPDATE jobs SET state=? WHERE ts=?", (state, ts))
+        return True
+
+
+def main():
+    from fcntl import flock, LOCK_EX, LOCK_NB
+    root = Path("/data")
+    lock = (root/"listener.lock").open("a")
+    flock(lock, LOCK_EX | LOCK_NB)
+    cfg = json.loads(Path("/run/secrets/config").read_text())
+    if cfg["schema"] != 1 or not cfg["channel"] or not cfg["team"] or not cfg["users"]:
+        raise ValueError("Invalid config")
+    web = WebClient(token=Path("/run/secrets/bot").read_text().strip(), retry_handlers=[])
+    auth = web.auth_test()
+    scopes = auth.headers.get("x-oauth-scopes", [])
+    if isinstance(scopes, list):
+        scopes = ",".join(scopes)
+    if auth["team_id"] != cfg["team"] or not {"groups:history", "chat:write", "files:write"} <= set(scopes.replace(" ", "").split(",")):
+        raise PermissionError
+    web.conversations_history(channel=cfg["channel"], limit=1)
+    jobs = Queue(root, cfg, web)
+    socket = SocketModeClient(app_token=Path("/run/secrets/app").read_text().strip(), web_client=web)
+    socket.socket_mode_request_listeners.append(jobs.receive)
+    stop = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_: stop.set())
+    socket.connect()
+    while not stop.is_set():
+        if socket.is_connected():
+            Path("/tmp/ready").touch()
+        else:
+            Path("/tmp/ready").unlink(missing_ok=True)
+        if not jobs.step():
+            stop.wait(1)
+    socket.close()
+
+
+if __name__ == "__main__":
+    main()
